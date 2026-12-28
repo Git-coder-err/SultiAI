@@ -72,7 +72,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* WEARABLE + SCANNER TOOL CARDS */}
       <div className="pt-1 pb-4 space-y-2 border-b border-line">
         {/* COMPACT WEARABLE CONTROL CENTER SHORTCUT */}
-        {onOpenWearableControlCenter && (
+        {/*{onOpenWearableControlCenter && (
           <button
             type="button"
             onClick={onOpenWearableControlCenter}
@@ -94,7 +94,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <ChevronRight className="w-3 h-3" />
             </span>
           </button>
-        )}
+        )}*/}
 
         {/* CAMERA SCANNER SHORTCUT */}
         {onOpenScanner && (
