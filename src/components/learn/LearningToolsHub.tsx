@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ChevronRight } from 'lucide-react';
+// import { ChevronRight } from 'lucide-react';
 import { UserProfile } from '../../types';
 import { TOOLKIT_MODULES } from '../../data/toolkitModulesData';
 import { getToolkitProgress } from '../../utils/toolkitProgress';
@@ -16,11 +16,22 @@ export const LearningToolsHub: React.FC<LearningToolsHubProps> = ({ profile, onO
     [profile?.completedLessons]
   );
 
+  const tileColors = [
+    'from-teal-500 to-teal-700',
+    'from-orange-500 to-amber-600',
+    'from-indigo-500 to-violet-700',
+    'from-sky-500 to-blue-700',
+    'from-rose-500 to-pink-700',
+    'from-emerald-500 to-green-700',
+  ];
+
   return (
-    <div className="space-y-2 animate-in fade-in duration-300">
-      {TOOLKIT_MODULES.map((tool) => {
+    <div className="grid grid-cols-2 gap-3 animate-in fade-in duration-300">
+      {TOOLKIT_MODULES.map((tool, index) => {
         const progress = toolkitProgress[tool.id] || 0;
         const started = progress > 0;
+        const colorClass = tileColors[index % tileColors.length];
+
         return (
           <button
             key={tool.id}
@@ -29,27 +40,35 @@ export const LearningToolsHub: React.FC<LearningToolsHubProps> = ({ profile, onO
               sounds.playTap();
               onOpenTool(tool.id);
             }}
-            className="w-full flex items-center gap-3 px-4 min-[360px]:px-5 py-3 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 dark:from-teal-950/30 dark:via-elevated dark:to-cyan-950/20 hover:from-teal-100/80 dark:hover:from-teal-950/50 rounded-2xl border border-teal-200/70 dark:border-teal-500/20 text-left transition-all active:scale-[0.98] cursor-pointer group"
+            className={`group relative flex min-h-[136px] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${colorClass} p-4 text-left text-white shadow-sm transition-all hover:brightness-105 active:scale-[0.98]`}
           >
-            <span className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200/60 dark:border-teal-500/20 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
-              {tool.icon}
-            </span>
-
-            <span className="flex-1 min-w-0">
-              <span className="flex items-center gap-2">
-                <span className="font-display font-bold text-sm text-ink leading-tight">
-                  {tool.title}
-                </span>
-                {started && (
-                  <span className="text-[10px] font-bold text-teal-700 dark:text-teal-300 bg-teal-100 dark:bg-teal-500/15 border border-teal-200/60 dark:border-teal-400/30 rounded-full px-1.5 py-0.5 shrink-0">
-                    {progress}%
-                  </span>
-                )}
+            <div className="flex items-start justify-between gap-2">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 text-lg backdrop-blur-sm">
+                {tool.icon}
               </span>
-              <span className="block text-xs text-muted mt-0.5 truncate">{tool.purpose}</span>
-            </span>
+              {started && (
+                <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold backdrop-blur-sm">
+                  {progress}%
+                </span>
+              )}
+            </div>
 
-            <ChevronRight className="w-4 h-4 text-stone-400 dark:text-stone-500 group-hover:text-teal-600 dark:group-hover:text-teal-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+            <div className="mt-2 space-y-1">
+              <div className="font-display text-sm font-extrabold leading-tight">
+                {tool.title}
+              </div>
+              <div className="line-clamp-2 text-[11px] leading-snug text-white/85">
+                {tool.purpose}
+              </div>
+              {started && (
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/25">
+                  <div
+                    className="h-full rounded-full bg-white transition-all duration-700"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+              )}
+            </div>
           </button>
         );
       })}

@@ -22,7 +22,8 @@ const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_MEMORY_AUDIO = 40;
 
 function baseUrl(): string {
-  return (process.env.ELEVENLABS_BASE_URL || 'https://api.elevenlabs.io/v1').replace(/\/$/, '');
+  const raw = (process.env.ELEVENLABS_BASE_URL || 'https://api.elevenlabs.io/v1').trim().replace(/\/+$/, '');
+  return raw.endsWith('/v1') ? raw : `${raw}/v1`;
 }
 
 const audioMemory = new Map<string, { buffer: Buffer; expiresAt: number }>();

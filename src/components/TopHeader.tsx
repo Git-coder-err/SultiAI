@@ -5,6 +5,11 @@ import { sounds } from '../utils/soundEffects';
 import { speakBisaya } from '../utils/audio';
 import { ASSETS } from '../assets/images';
 import { UserAvatar } from './shared/UserAvatar';
+import {
+  SULTI_VOICE_PROFILES,
+  getActiveVoiceProfile,
+  setActiveVoiceProfile,
+} from '../services/voiceConfig';
 
 interface TopHeaderProps {
   streak: number;
@@ -38,6 +43,15 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   const [isPlayingGreeting, setIsPlayingGreeting] = useState(false);
 
   const [activeLang, setActiveLang] = useState<'cebuano' | 'filipino' | 'english'>('cebuano');
+
+  const [activeVoiceId, setActiveVoiceId] = useState<string>(
+    () => getActiveVoiceProfile().id
+  );
+
+  const handleVoiceChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const next = setActiveVoiceProfile(e.target.value);
+    setActiveVoiceId(next.id);
+  };
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -218,15 +232,34 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               </div>
 
               {/* Speaker button — pronounces the greeting out loud */}
-              <button
-                type="button"
-                onClick={handlePlayAudio}
-                title="Paminawa ang Bisaya nga pagtimbaya (Listen to native pronunciation)"
-                aria-label="Play spoken greeting"
-                className="press mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand shadow-[var(--shadow-1)] transition-all hover:bg-brand/20 active:scale-[0.98] cursor-pointer"
-              >
-                <Volume2 className={`h-5 w-5 ${isPlayingGreeting ? 'animate-pulse' : ''}`} />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0 mt-1">
+           <select
+             value={activeVoiceId}
+             onChange={handleVoiceChange}
+             aria-label="Select voice"
+             title="Switch TTS voice"
+             className="max-w-[155px] rounded-xl border border-orange-200/80 dark:border-white/15 bg-white/80 dark:bg-white/10 px-2 py-1.5 text-[11px] font-bold text-stone-800 dark:text-white outline-none focus:ring-2 focus:ring-orange-400/50"
+           >
+             {SULTI_VOICE_PROFILES.map((voice) => (
+               <option
+                 key={voice.id}
+                 value={voice.id}
+                 className="text-stone-900 bg-white"
+               >
+                 {voice.label}
+               </option>
+             ))}
+           </select>
+           <button
+             type="button"
+             onClick={handlePlayAudio}
+             title="Paminawa ang Bisaya nga pagtimbaya (Listen to native pronunciation)"
+             aria-label="Play spoken greeting"
+             className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-orange-200/80 bg-white/80 text-orange-600 dark:border-white/15 dark:bg-white/10 dark:text-orange-300"
+           >
+             <Volume2 className={`h-5 w-5 ${isPlayingGreeting ? 'animate-pulse' : ''}`} />
+           </button>
+         </div>
             </div>
           </div>
         </header>

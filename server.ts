@@ -8,6 +8,7 @@ import https from 'https';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Modality, type LiveServerMessage } from '@google/genai';
 import { WebSocketServer, WebSocket } from 'ws';
+import { synthesizeEdgeTts } from './server/ai/providers/edgeTts';
 import {
   writeAuditLog,
   upsertLearnerAccount,
@@ -1475,6 +1476,12 @@ app.post('/api/sulti/tts', async (req: Request, res: Response) => {
     const voiceOverride =
       typeof voiceId === 'string' && /^[A-Za-z0-9]{10,40}$/.test(voiceId) ? voiceId : undefined;
     const result = await synthesizeSpeech(text, coachId, language, voiceOverride);
+    if (voiceId === 'fil-PH-BlessicaNeural' || voiceId === 'fil-PH-AngeloNeural') {
+  const audio = await synthesizeEdgeTts(text, voiceId);
+  res.setHeader('Content-Type', 'audio/mpeg');
+  res.setHeader('Cache-Control', 'public, max-age=604800');
+  return res.send(audio);
+}
     void recordUsage({
       userId: identity.userId,
       agentId: coachId,

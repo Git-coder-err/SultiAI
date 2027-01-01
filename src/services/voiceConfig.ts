@@ -61,6 +61,22 @@ const CHARACTER_TONES: SultiVoiceProfile[] = [
  * free-tier-safe fallback pool, so they resolve reliably). */
 const EXTRA_VOICES: SultiVoiceProfile[] = [
   {
+    id: 'voice:blessica',
+    label: 'Blessica (Filipina)',
+    description: 'Natural Filipina neural voice (free)',
+    agentId: 'jen',
+    voiceId: 'fil-PH-BlessicaNeural',
+    tone: 'warm',
+  },
+  {
+    id: 'voice:angelo',
+    label: 'Angelo (Filipino)',
+    description: 'Natural Filipino neural voice (free)',
+    agentId: 'adam',
+    voiceId: 'fil-PH-AngeloNeural',
+    tone: 'calm',
+  },
+  {
     id: 'voice:bella',
     label: 'Bella',
     description: 'Soft, gentle female voice',
@@ -88,7 +104,7 @@ const EXTRA_VOICES: SultiVoiceProfile[] = [
 
 export const SULTI_VOICE_PROFILES: SultiVoiceProfile[] = [...CHARACTER_TONES, ...EXTRA_VOICES];
 
-const DEFAULT_PROFILE_ID = 'tone:jen';
+const DEFAULT_PROFILE_ID = 'voice:blessica';
 
 export function getVoiceProfileById(id: string | null | undefined): SultiVoiceProfile {
   return SULTI_VOICE_PROFILES.find((p) => p.id === id) || SULTI_VOICE_PROFILES[0];

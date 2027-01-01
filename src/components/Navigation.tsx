@@ -18,7 +18,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentTab, onTabChange 
   const tabs: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'learn', label: 'Learn', icon: BookOpen },
-    { id: 'sulti', label: 'SULTI AI', icon: MessageSquare },
+    { id: 'sulti', label: 'AI Tools', icon: MessageSquare },
     { id: 'community', label: 'Community', icon: Users },
     { id: 'profile', label: 'Profile', icon: User },
   ];

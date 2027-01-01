@@ -194,6 +194,73 @@ export const LanguageJourneyMap: React.FC<LanguageJourneyMapProps> = ({
   return (
     <div className="space-y-4 animate-in fade-in select-none">
       {/* ======================================================================= */}
+      {/* 2. SLIM JOURNEY HEADER, LANGUAGE SELECTOR & XP STATUS (bottom of path)     */}
+      {/* ======================================================================= */}
+      {/* LESSONS FOOTER — language, badges & XP in one structured card           */}
+      {/* ======================================================================= */}
+      <div>
+        <div className="rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 p-4 text-white shadow-sm space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-mono font-black uppercase tracking-widest text-white/90">
+              Lessons
+            </span>
+
+            {/* Badges shortcut */}
+            <button
+              onClick={() => {
+                sounds.playTap();
+                setShowBadgesModal(true);
+              }}
+              className="flex items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm transition hover:bg-white/30"
+              title="View Badges & Achievements"
+            >
+              <span>🏅</span>
+              <span>
+                {earnedBadgeCount}/{displayBadges.length}
+              </span>
+            </button>
+          </div>
+
+          {/* Shared Learning Language Selector */}
+          <LearningLanguageSelector
+            value={selectedLanguage}
+            onChange={setSelectedLanguage}
+          />
+
+          {/* Compact Journey XP status strip */}
+          <div className="space-y-1.5 border-t border-white/20 pt-3">
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+              <span className="min-w-0 truncate font-black uppercase tracking-wider text-white">
+                {currentLanguageData.name.toUpperCase()} · {activeLevel.code}{' '}
+                {activeLevel.title}
+              </span>
+              <span className="shrink-0 font-bold text-white/90">
+                {userXp} / {activeLevel.targetXp} XP ({xpPercent}%)
+              </span>
+            </div>
+
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
+              <div
+                className="h-full rounded-full bg-white transition-all duration-700"
+                style={{ width: `${xpPercent}%` }}
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+              <span className="min-w-0 truncate text-white/85">
+                Goal: {activeLevel.subtitle}
+              </span>
+              <span className="shrink-0 truncate font-bold text-amber-200">
+                🏅{' '}
+                {nextBadge
+                  ? `Next: "${nextBadge.title}"`
+                  : 'All badges unlocked'}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* ======================================================================= */}
       {/* ======================================================================= */}
       <div className="space-y-6 pt-2 px-4 min-[360px]:px-5">
         {levels.map((level) => {
@@ -379,64 +446,7 @@ export const LanguageJourneyMap: React.FC<LanguageJourneyMapProps> = ({
         })}
       </div>
 
-      {/* ======================================================================= */}
-      {/* 2. SLIM JOURNEY HEADER, LANGUAGE SELECTOR & XP STATUS (bottom of path)     */}
-      {/* ======================================================================= */}
-      {/* LESSONS FOOTER — language, badges & XP in one structured card           */}
-      {/* ======================================================================= */}
-      <div>
-        <div className="rounded-none sm:rounded-2xl border-x-0 sm:border-x border-line bg-surface px-4 min-[360px]:px-5 py-4 shadow-2xs space-y-3.5">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-black uppercase tracking-widest text-teal-700 dark:text-teal-400">
-              Lessons
-            </span>
-
-            {/* Badges shortcut */}
-            <button
-              onClick={() => {
-                sounds.playTap();
-                setShowBadgesModal(true);
-              }}
-              className="px-2 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-600/30 text-amber-900 dark:text-amber-200 flex items-center gap-1 text-[10px] font-mono font-bold cursor-pointer hover:bg-amber-100 dark:hover:bg-amber-900/50 active:scale-[0.97] transition-all shrink-0"
-              title="View Badges & Achievements"
-            >
-              <span>🏅</span>
-              <span>
-                {earnedBadgeCount}/{displayBadges.length}
-              </span>
-            </button>
-          </div>
-
-          {/* Shared Learning Language Selector */}
-          <LearningLanguageSelector value={selectedLanguage} onChange={setSelectedLanguage} />
-
-          {/* Compact Journey XP status strip */}
-          <div className="pt-3 border-t border-line/70 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-              <span className="min-w-0 truncate font-black uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                {currentLanguageData.name.toUpperCase()} · {activeLevel.code} {activeLevel.title}
-              </span>
-              <span className="shrink-0 font-bold text-stone-500 dark:text-stone-400">
-                {userXp} / {activeLevel.targetXp} XP ({xpPercent}%)
-              </span>
-            </div>
-
-            <div className="h-1.5 w-full rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-400 transition-all duration-500"
-                style={{ width: `${xpPercent}%` }}
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-              <span className="min-w-0 truncate text-stone-400">Goal: {activeLevel.subtitle}</span>
-              <span className="shrink-0 truncate font-bold text-amber-600 dark:text-amber-400">
-                🏅 {nextBadge ? `Next: "${nextBadge.title}"` : 'All badges unlocked'}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      
 
       {/* ======================================================================= */}
       {/* 3. MODALS (Level Mastery Requirements & Badges)                          */}

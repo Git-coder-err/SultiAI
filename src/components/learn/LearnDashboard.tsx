@@ -40,19 +40,58 @@ export const LearnDashboard: React.FC<LearnDashboardProps> = ({
 
   return (
     <div className="space-y-5 animate-in fade-in duration-300">
+    {/* ========================================================================= */}
+      {/* TOPICS INTRO & LANGUAGE SELECTOR (bottom of content)                      */}
+      {/* ========================================================================= */}
+      <div>
+        <div className="rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 p-4 text-white shadow-sm space-y-3">
+          {/* Section Header */}
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2">
+              <span className="p-2 rounded-xl bg-white/20 text-white backdrop-blur-sm">
+                <Map className="w-4 h-4" />
+              </span>
+              <div>
+                <h2 className="font-display font-black uppercase tracking-wider text-white">
+                  <span>Topics</span>
+                </h2>
+                <p className="text-[10.5px] text-white/85 font-medium">
+                  Choose your learning language and explore step-by-step milestone roadmaps
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Shared Learning Language Selector */}
+          <LearningLanguageSelector
+            value={courseCategoryFilter}
+            onChange={setCourseCategoryFilter}
+          />
+        </div>
+      </div>
       {/* ========================================================================= */}
       {/* 1. COURSES & ROADMAPS                                                     */}
       {/* ========================================================================= */}
       <div className="space-y-3.5">
         {/* Dynamic Categorized Course Cards with Rich Roadmap Previews */}
         <div className="space-y-3">
-          {filteredCourses.map((courseItem) => {
+          {filteredCourses.map((courseItem, index) => {
             const flag =
               courseItem.languageCategory === 'filipino'
-                ? '🇵🇭'
+                ? 'PH'
                 : courseItem.languageCategory === 'english'
-                  ? '🌎'
-                  : '🇵🇭';
+                ? 'US'
+                : 'PH';
+
+            const tileColors = [
+              'from-teal-500 to-teal-700',
+              'from-orange-500 to-amber-600',
+              'from-indigo-500 to-violet-700',
+              'from-sky-500 to-blue-700',
+              'from-emerald-500 to-green-700',
+              'from-rose-500 to-pink-700',
+            ];
+            const colorClass = tileColors[index % tileColors.length];
 
             return (
               <div
@@ -61,36 +100,38 @@ export const LearnDashboard: React.FC<LearnDashboardProps> = ({
                   sounds.playTap();
                   onSelectCourse(courseItem);
                 }}
-                className="p-4 sm:p-5 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 dark:from-teal-950/30 dark:via-elevated dark:to-cyan-950/20 hover:from-teal-100/80 dark:hover:from-teal-950/50 rounded-3xl border border-teal-200/70 dark:border-teal-500/20 shadow-2xs hover:shadow-md transition-all cursor-pointer group space-y-3.5 relative overflow-hidden active:scale-[0.99]"
+                className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-gradient-to-br ${colorClass} p-4 sm:p-5 text-white shadow-sm transition-all hover:brightness-105 active:scale-[0.98] space-y-3`}
               >
                 {/* Accent glow corner */}
-                <div className="absolute top-0 right-0 w-28 h-28 bg-teal-500/5 dark:bg-teal-400/5 rounded-full blur-xl pointer-events-none" />
+                <div className="pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-full bg-white/10 -translate-y-8 translate-x-8" />
 
                 {/* Card Title Row */}
-                <div className="flex items-start justify-between gap-3 relative z-10">
+                <div className="relative z-10 flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-lg">{flag}</span>
-                      <h3 className="font-display font-black text-sm sm:text-base text-stone-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] font-bold">
+                        {flag}
+                      </span>
+                      <h3 className="font-display text-sm font-black leading-tight sm:text-base">
                         {courseItem.title}
                       </h3>
-                      <span className="px-2 py-0.5 rounded-md text-[9px] font-mono font-black uppercase bg-teal-50 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-500/30">
+                      <span className="rounded-md bg-white/20 px-2 py-0.5 font-mono text-[9px] font-black uppercase">
                         {courseItem.level}
                       </span>
                     </div>
-                    <p className="text-xs text-stone-500 dark:text-stone-400 font-medium">
+                    <p className="text-xs font-medium text-white/90">
                       {courseItem.subtitle}
                     </p>
-                    <p className="text-[10.5px] text-stone-500 dark:text-stone-400 leading-relaxed line-clamp-2">
+                    <p className="text-[11px] leading-relaxed text-white/80">
                       {courseItem.description}
                     </p>
                   </div>
 
-                  <div className="flex flex-col items-end shrink-0">
-                    <span className="font-mono font-black text-xs text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/80 border border-teal-200/60 dark:border-teal-700/40 px-2.5 py-1 rounded-xl shadow-2xs">
+                  <div className="flex shrink-0 flex-col items-end">
+                    <span className="font-mono text-sm font-black">
                       {courseItem.progressPercent}%
                     </span>
-                    <span className="text-[9px] font-mono text-stone-400 dark:text-stone-500 mt-0.5">
+                    <span className="mt-0.5 font-mono text-[9px] text-white/80">
                       {courseItem.completedLessonsCount}/{courseItem.totalLessons} lessons
                     </span>
                   </div>
@@ -98,28 +139,27 @@ export const LearnDashboard: React.FC<LearnDashboardProps> = ({
 
                 {/* Roadmap Milestone Steps Ribbon */}
                 {courseItem.roadmapSteps && courseItem.roadmapSteps.length > 0 && (
-                  <div className="p-2.5 bg-teal-50/60 dark:bg-teal-950/30 rounded-2xl border border-teal-200/60 dark:border-teal-500/20 space-y-1.5 relative z-10">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-stone-400 dark:text-stone-500 font-bold uppercase tracking-wider">
+                  <div className="relative z-10 space-y-2 rounded-xl bg-white/15 p-2.5 backdrop-blur-sm">
+                    <div className="flex items-center justify-between font-mono text-[10px] text-white/90">
                       <span>Curriculum Roadmap</span>
-                      <span className="text-teal-600 dark:text-teal-400">
+                      <span className="font-bold">
                         {courseItem.roadmapSteps.length} Milestones
                       </span>
                     </div>
-
-                    <div className="flex items-center gap-1.5 flex-wrap py-0.5">
+                    <div className="flex flex-wrap items-center gap-1.5 py-0.5">
                       {courseItem.roadmapSteps.slice(0, 5).map((step, idx) => (
                         <div
                           key={step.id}
-                          className="flex items-center gap-1.5 shrink-0 px-2 py-1 rounded-lg bg-white/80 dark:bg-elevated border border-teal-200/70 dark:border-teal-500/25 text-[10px] font-mono font-bold text-stone-600 dark:text-stone-300"
+                          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/20 px-2 py-1 text-[10px] font-semibold"
                         >
-                          <span className="w-3.5 h-3.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-[9px] flex items-center justify-center font-black">
+                          <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white text-[9px] font-black text-stone-900">
                             {idx + 1}
                           </span>
-                          <span className="truncate max-w-[90px]">{step.title}</span>
+                          <span className="max-w-[90px] truncate">{step.title}</span>
                         </div>
                       ))}
                       {courseItem.roadmapSteps.length > 5 && (
-                        <span className="text-[10px] font-mono text-stone-400 px-1 font-bold">
+                        <span className="px-1 font-mono text-[10px] font-bold text-white/85">
                           +{courseItem.roadmapSteps.length - 5}
                         </span>
                       )}
@@ -128,28 +168,29 @@ export const LearnDashboard: React.FC<LearnDashboardProps> = ({
                 )}
 
                 {/* Progress Bar & Open Roadmap Button */}
-                <div className="space-y-2 relative z-10">
-                  <div className="w-full bg-teal-100/70 dark:bg-teal-950/60 h-2 rounded-full overflow-hidden p-0.5 border border-teal-200/50 dark:border-teal-500/20">
+                <div className="relative z-10 space-y-2">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-white/25">
                     <div
-                      className="h-full bg-gradient-to-r from-teal-500 to-teal-400 rounded-full transition-all duration-300"
+                      className="h-full rounded-full bg-white transition-all duration-700"
                       style={{ width: `${courseItem.progressPercent}%` }}
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-stone-400">
+                  <div className="flex items-center justify-between font-mono text-[11px] text-white/90">
                     <span>
                       {courseItem.totalLessons} Lessons · {courseItem.estimatedHours}
                     </span>
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         sounds.playTap();
                         onSelectCourse(courseItem);
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-on-brand font-bold text-xs flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer active:scale-[0.98]"
+                      className="flex items-center gap-1 rounded-xl bg-white/20 px-3 py-1.5 font-sans text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/30"
                     >
                       <span>Explore Roadmap</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </button>
                   </div>
                 </div>
@@ -205,35 +246,7 @@ export const LearnDashboard: React.FC<LearnDashboardProps> = ({
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TOPICS INTRO & LANGUAGE SELECTOR (bottom of content)                      */}
-      {/* ========================================================================= */}
-      <div>
-        <div className="rounded-none sm:rounded-2xl border-x-0 sm:border-x border-line bg-surface px-4 min-[360px]:px-5 py-4 shadow-2xs space-y-3.5">
-          {/* Section Header */}
-          <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2">
-              <span className="p-2 rounded-2xl bg-teal-100 dark:bg-teal-950/80 text-teal-700 dark:text-teal-400 border border-teal-200/60 dark:border-teal-500/30 shadow-2xs">
-                <Map className="w-4 h-4" />
-              </span>
-              <div>
-                <h2 className="font-display font-black uppercase tracking-wider text-stone-900 dark:text-white text-xs sm:text-sm flex items-center gap-1.5">
-                  <span>Topics</span>
-                </h2>
-                <p className="text-[10.5px] text-stone-500 dark:text-stone-400 font-medium">
-                  Choose your learning language and explore step-by-step milestone roadmaps
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Shared Learning Language Selector */}
-          <LearningLanguageSelector
-            value={courseCategoryFilter}
-            onChange={setCourseCategoryFilter}
-          />
-        </div>
-      </div>
+      
     </div>
   );
 };

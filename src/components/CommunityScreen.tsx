@@ -213,13 +213,13 @@ export const CommunityScreen: React.FC<CommunityScreenProps> = ({
   return (
     <div className="space-y-4 pb-24 px-4 min-[360px]:px-5 pt-0 max-w-[480px] mx-auto">
       {/* Community Header & Action — full-bleed padded container */}
-      <div className="-mx-4 min-[360px]:-mx-5 rounded-none sm:rounded-2xl border-x-0 sm:border-x-2 border-2 border-teal-300/80 dark:border-teal-500/40 bg-gradient-to-br from-teal-100/80 via-white to-cyan-100/60 dark:from-teal-950/60 dark:via-elevated dark:to-cyan-950/40 shadow-md p-4 min-[360px]:px-5">
+      <div className="rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 p-4 text-white shadow-sm">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="font-display font-black text-lg sm:text-xl text-stone-900 dark:text-white">
+            <h2 className="font-display text-lg font-black leading-tight sm:text-xl">
               SultiAI Community Hub
             </h2>
-            <p className="text-xs text-stone-500 dark:text-stone-300 font-medium mt-0.5">
+            <p className="mt-0.5 text-xs font-medium text-white/85">
               Learn from native speakers &amp; fellow Bisaya learners
             </p>
           </div>
@@ -229,14 +229,14 @@ export const CommunityScreen: React.FC<CommunityScreenProps> = ({
               sounds.playTap();
               setShowNewPostModal(true);
             }}
-            className="shrink-0 min-h-[38px] whitespace-nowrap bg-teal-700 hover:bg-teal-600 text-on-brand px-3.5 py-1.5 rounded-full text-[11px] font-black flex items-center gap-1.5 transition-all shadow-sm cursor-pointer active:scale-[0.98]"
+            className="flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/25 bg-white/20 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/30 active:scale-95"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="h-3.5 w-3.5" />
             <span>Create a post</span>
           </button>
         </div>
       </div>
-
+      
       {/* Server state: the feed is loaded from Supabase, never seeded locally. */}
       {actionError && (
         <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/50 text-[11px] text-rose-700 dark:text-rose-300 font-semibold">
@@ -273,7 +273,7 @@ export const CommunityScreen: React.FC<CommunityScreenProps> = ({
           return (
             <div
               key={post.id}
-              className={`bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 rounded-2xl p-4 border-2 border-ink/60 dark:border-white/50 shadow-lg space-y-3 transition-opacity ${
+              className={`rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm transition-all dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30 ${
                 isReported ? 'opacity-40 pointer-events-none' : ''
               }`}
             >

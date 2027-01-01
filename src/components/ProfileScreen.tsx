@@ -129,40 +129,40 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* ==================================================================== */}
       {/* TOP PROFILE CARD: Identity Hero & Supabase Live Status               */}
       {/* ==================================================================== */}
-      <div className="-mx-4 min-[360px]:-mx-5 rounded-none sm:rounded-3xl border-x-0 sm:border-x-2 border-y-2 border-teal-300/80 dark:border-teal-500/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 p-5 shadow-lg space-y-4 relative overflow-hidden transition-all">
-        {/* Subtle background ambient teal highlight */}
-        <div className="absolute top-0 right-0 w-36 h-36 bg-teal-500/10 dark:bg-teal-500/15 rounded-full blur-2xl -mr-8 -mt-8 pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 p-5 text-white shadow-sm">
+        {/* Subtle ambient highlight */}
+        <div className="pointer-events-none absolute right-0 top-0 h-36 w-36 -translate-y-10 translate-x-10 rounded-full bg-white/10" />
 
         {/* Top Action Row */}
-        <div className="flex items-center justify-end relative z-10">
+        <div className="relative z-10 flex items-center justify-end">
           <div className="flex items-center gap-1.5">
             <button
               onClick={() => {
                 sounds.playTap();
                 setActiveModal('edit_profile');
               }}
-              className="p-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-stone-600 dark:text-stone-300 transition-colors cursor-pointer"
+              className="rounded-xl bg-white/20 p-1.5 text-white backdrop-blur-sm transition hover:bg-white/30"
               title="Edit Profile Information"
             >
-              <Edit3 className="w-3.5 h-3.5" />
+              <Edit3 className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => {
                 sounds.playTap();
                 setActiveTab('security');
               }}
-              className="p-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-stone-600 dark:text-stone-300 transition-colors cursor-pointer"
+              className="rounded-xl bg-white/20 p-1.5 text-white backdrop-blur-sm transition hover:bg-white/30"
               title="Account & Security"
             >
-              <Shield className="w-3.5 h-3.5 text-teal-500" />
+              <Shield className="h-3.5 w-3.5 text-white" />
             </button>
           </div>
         </div>
 
         {/* Identity Details */}
-        <div className="flex flex-col items-center text-center space-y-2 relative z-10">
+        <div className="relative z-10 flex flex-col items-center space-y-2 text-center">
           <div
-            className="relative group cursor-pointer"
+            className="group relative cursor-pointer"
             onClick={() => {
               sounds.playTap();
               setActiveModal('avatar_picker');
@@ -174,36 +174,36 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               name={profile.name}
               alt={`${profile.name}'s profile photo`}
               loading="eager"
-              className="w-20 h-20 rounded-full border-4 border-teal-500 dark:border-brand shadow-lg group-hover:opacity-90 transition-opacity"
+              className="h-20 w-20 rounded-full border-4 border-white/40 shadow-lg"
               fallbackClassName="text-2xl"
             />
             <button
               type="button"
-              className="absolute -bottom-1 -right-1 bg-teal-500 text-stone-950 p-1.5 rounded-full shadow-md border-2 border-white dark:border-surface cursor-pointer group-hover:scale-105 transition-transform"
+              className="absolute -bottom-1 -right-1 rounded-full bg-white p-1.5 text-teal-700 shadow-md transition hover:bg-white/90"
               title="Upload or change profile photo"
             >
-              <Camera className="w-3.5 h-3.5" />
+              <Camera className="h-3.5 w-3.5" />
             </button>
           </div>
 
           <div className="space-y-0.5">
             <div className="flex items-center justify-center gap-1.5">
-              <h2 className="font-display font-black text-xl text-stone-900 dark:text-white tracking-tight">
+              <h2 className="font-display text-xl font-black tracking-tight text-white">
                 {profile.name}
               </h2>
-              <span title="Verified SultiAI Learner" className="text-teal-600 dark:text-teal-400">
-                <CheckCircle2 className="w-4 h-4 fill-teal-500/20" />
+              <span title="Verified SultiAI Learner" className="text-amber-200">
+                <CheckCircle2 className="h-4 w-4 fill-white/20" />
               </span>
             </div>
-            <p className="text-xs text-stone-500 dark:text-stone-400 font-mono">{profile.email}</p>
-            <div className="flex items-center justify-center gap-2 text-[10px] text-stone-400 mt-0.5">
+            <p className="font-mono text-xs text-white/85">{profile.email}</p>
+            <div className="mt-0.5 flex items-center justify-center gap-2 text-[10px] text-white/80">
               <span>Member since {profile.joinedDate}</span>
               <span>•</span>
-              <span className="text-teal-600 dark:text-teal-400 font-medium">Active Learner</span>
+              <span className="font-semibold text-white">Active Learner</span>
             </div>
           </div>
         </div>
-
+      
         {/* 5-SEGMENTED CORE NAVIGATION: Overview · Account · Progress · Preferences · Security */}
         <div className="grid grid-cols-5 gap-1 p-1 bg-teal-100/80 dark:bg-teal-950/70 rounded-2xl border border-teal-300/60 dark:border-teal-500/25 shadow-inner">
           <button
@@ -280,7 +280,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {activeTab === 'overview' && (
         <div className="space-y-3.5 animate-in fade-in duration-150">
           {/* Day Streak & Month Monitoring */}
-          <div className="rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 p-4 shadow-md space-y-3">
+          
+            <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Flame className="w-4 h-4 text-amber-500" />
@@ -309,7 +310,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
           {/* Leaderboard — top learners ranked by total XP */}
           <div className="rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 p-4 shadow-md space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
               <div className="flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-amber-500" />
                 <h3 className="font-display font-black text-xs text-stone-900 dark:text-white">
@@ -402,7 +403,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         <div className="space-y-3.5 animate-in fade-in duration-150">
           {/* Account Details Card */}
           <div className="rounded-2xl p-4 border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
               <h3 className="font-display font-black text-xs text-stone-900 dark:text-white flex items-center gap-2">
                 <User className="w-4 h-4 text-teal-500" />
                 Personal Information
@@ -464,7 +465,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           {/* SultiAI Avatar Selection Roster */}
-          <div className="rounded-2xl p-4 border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
+          <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
             <div className="flex items-center justify-between">
               <h3 className="font-display font-black text-xs text-stone-900 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500" />
@@ -547,7 +548,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               sounds.playTap();
               setActiveModal('subscription');
             }}
-            className="w-full p-3.5 rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 hover:border-teal-500/60 shadow-md flex items-center justify-between text-left transition-all cursor-pointer group active:scale-[0.99]"
+            className="group flex w-full items-center justify-between rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-3.5 text-left shadow-sm transition-all hover:brightness-[0.99] dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30"
           >
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
@@ -573,7 +574,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {activeTab === 'progress' && (
         <div className="space-y-3.5 animate-in fade-in duration-150">
           {/* Top Progress Summary Card */}
-          <div className="p-4 rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
+          <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-teal-700 dark:text-teal-300 font-bold block">
@@ -631,7 +632,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               {TOOLKIT_MODULES.slice(0, 6).map((mod) => (
                 <div
                   key={mod.id}
-                  className="p-3 rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-sm space-y-1.5"
+                  className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-3 shadow-sm space-y-2 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -672,7 +673,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           {/* Voice Levels & Earned Badges */}
-          <div className="rounded-2xl p-4 border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
+          <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
             <div className="flex items-center justify-between">
               <h3 className="font-display font-black text-xs text-stone-900 dark:text-white flex items-center gap-2">
                 <Mic className="w-4 h-4 text-teal-500" />
@@ -711,7 +712,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           {/* Weekly Learning Activity */}
-          <div className="rounded-2xl p-4 border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
+          <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
             <div className="flex items-center justify-between">
               <h3 className="font-display font-black text-xs text-stone-900 dark:text-white flex items-center gap-2">
                 <BarChart2 className="w-4 h-4 text-indigo-500" />
@@ -774,7 +775,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               sounds.playTap();
               setActiveModal('notifications');
             }}
-            className="w-full p-4 rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md flex items-center justify-between gap-3 text-left hover:border-teal-500/60 transition-all cursor-pointer group active:scale-[0.99]"
+            className="group flex w-full items-center justify-between rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 text-left shadow-sm transition-all hover:brightness-[0.99] dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">

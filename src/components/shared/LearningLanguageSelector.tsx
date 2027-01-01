@@ -85,8 +85,8 @@ export const LearningLanguageSelector: React.FC<LearningLanguageSelectorProps> =
   return (
     <section className={`space-y-2 ${className}`}>
       <div className="flex items-center justify-between gap-2 px-0.5">
-        <span className="text-xs font-semibold text-muted">Learning language</span>
-        <span className="text-xs text-muted">Tap to switch</span>
+        <span className="text-xs font-semibold text-white">Learning language</span>
+        <span className="text-xs text-white/85">Tap to switch</span>
       </div>
 
       <div

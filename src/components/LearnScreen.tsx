@@ -165,7 +165,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
       {/* 1. THREE PRIMARY LEARN SECTIONS                                           */}
       {/* ========================================================================= */}
       <div
-        className="flex w-full gap-1.5 bg-surface border-b border-line px-2.5 py-2"
+        className="flex w-full gap-2 bg-transparent px-2.5 pt-2 pb-1"
         role="tablist"
         aria-label="Learn sections"
       >
@@ -179,11 +179,11 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
               role="tab"
               aria-selected={active}
               onClick={() => handleSelectSection(section.id)}
-              className={`flex-1 min-h-[44px] px-1 py-1.5 flex flex-col items-center justify-center gap-1 rounded-xl transition-all duration-150 cursor-pointer active:scale-[0.97] ${
-                active
-                  ? 'bg-teal-700 text-on-brand shadow-md ring-1 ring-teal-800/30'
-                  : 'text-teal-800 dark:text-teal-200 bg-teal-100/80 dark:bg-teal-500/20 border border-teal-300/70 dark:border-teal-400/40 hover:bg-teal-200/90 dark:hover:bg-teal-500/30 hover:border-teal-400 dark:hover:border-teal-300/60 hover:text-teal-900 dark:hover:text-teal-100'
-              }`}
+              className={`flex-1 min-h-[52px] rounded-2xl px-2 py-2 flex flex-col items-center justify-center gap-1 transition-all active:scale-[0.98] ${
+  active
+    ? 'bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-sm'
+    : 'bg-teal-100/80 text-teal-900 hover:bg-teal-200/70 dark:bg-teal-500/20 dark:text-teal-100'
+}`}
             >
               <Icon className="w-[18px] h-[18px] shrink-0" />
               <span className="font-display text-[11px] font-bold tracking-tight leading-none">
