@@ -35,7 +35,7 @@ const SectionCard: React.FC<{
   hint?: string;
   children: React.ReactNode;
 }> = ({ icon, title, hint, children }) => (
-  <div className="p-4 rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
+  <div className="p-4 rounded-2xl border border-teal-200/70 dark:border-teal-800/50 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
     <div className="flex items-center gap-2">
       <span className="text-teal-600 dark:text-teal-300">{icon}</span>
       <h3 className="text-xs font-black text-stone-900 dark:text-white font-display">{title}</h3>

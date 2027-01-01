@@ -187,7 +187,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
       {viewMode === 'week' && (
         <div className="space-y-3">
           {/* Week Goal Completion Summary Bar */}
-          <div className="p-2.5 sm:p-3 bg-gradient-to-r from-amber-50 to-teal-50/50 dark:from-amber-950/40 dark:to-teal-950/60 rounded-2xl border border-amber-200/60 dark:border-amber-500/30 flex items-center justify-between text-xs gap-2">
+          <div className="p-3 bg-orange-50/60 dark:bg-orange-950/20 rounded-2xl flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Trophy className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
               <div className="min-w-0">
@@ -221,7 +221,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
                   onClick={() => handleSelectDay(day)}
                   className={`flex flex-col items-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl transition-all relative cursor-pointer glass-touch min-w-0 ${
                     isSelected
-                      ? 'bg-stone-900 dark:bg-teal-500 text-on-brand dark:text-stone-950 shadow-md scale-105 ring-2 ring-stone-900 dark:ring-teal-400 ring-offset-1 sm:ring-offset-2 dark:ring-offset-[#1B3242]'
+                      ? 'bg-gradient-to-b from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/25 scale-[1.03]'
                       : goalMet
                         ? 'bg-amber-50/80 dark:bg-amber-950/40 hover:bg-amber-100/90 text-stone-800 dark:text-stone-200 border border-amber-300/80 dark:border-amber-500/40 shadow-2xs'
                         : isToday
@@ -233,7 +233,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
                   <span
                     className={`text-[9.5px] sm:text-[10px] font-black uppercase tracking-tight ${
                       isSelected
-                        ? 'text-stone-300 dark:text-stone-950'
+                        ? 'text-white/85'
                         : 'text-stone-600 dark:text-stone-400'
                     }`}
                   >
@@ -244,7 +244,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
                   <span
                     className={`text-[11px] sm:text-xs font-mono font-bold my-0.5 ${
                       isSelected
-                        ? 'text-white dark:text-stone-950'
+                        ? 'text-white'
                         : 'text-stone-800 dark:text-white'
                     }`}
                   >
@@ -304,7 +304,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
                       <span
                         className={`text-[7.5px] sm:text-[8px] font-mono font-bold px-1 rounded-sm ${
                           isSelected
-                            ? 'text-amber-300 dark:text-stone-900'
+                            ? 'text-white/90'
                             : 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70'
                         }`}
                       >
@@ -314,7 +314,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
                       <span
                         className={`text-[7.5px] sm:text-[8px] font-mono font-bold px-1 rounded-sm ${
                           isSelected
-                            ? 'text-teal-300 dark:text-stone-900'
+                            ? 'text-white/90'
                             : 'text-teal-700 dark:text-teal-300 bg-teal-100 dark:bg-teal-950/70'
                         }`}
                       >
@@ -333,50 +333,103 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
         </div>
       )}
 
-      {/* VIEW 2: 30-DAY MONTH CALENDAR GRID */}
+      {/* VIEW 2: 30-DAY MONTH CALENDAR GRID (Apple Fitness Ring Style) */}
       {viewMode === 'month' && (
         <div className="space-y-3 pt-1">
-          <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 font-medium">
-            <span>{month.label}</span>
-            <span className="text-amber-600 dark:text-amber-400 font-bold">
-              🔥 {streakDays}-Day Streak
+          <div className="flex items-center justify-between px-1">
+            <span className="text-sm font-black tracking-tight text-stone-900 dark:text-white font-display">
+              {month.label}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-bold text-orange-600 dark:bg-orange-950/40 dark:text-orange-300">
+              <Flame className="w-3 h-3 fill-orange-500 text-orange-500" />
+              {streakDays}-Day Streak
             </span>
           </div>
 
-          <div className="grid grid-cols-7 gap-1 text-center">
+          <div className="grid grid-cols-7 gap-y-2.5 gap-x-1 text-center">
             {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((l, i) => (
               <span
                 key={i}
-                className="text-[10px] font-bold text-stone-400 dark:text-stone-500 uppercase py-1"
+                className="text-[10px] font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider"
               >
                 {l}
               </span>
             ))}
+
             {monthCells.map((cell) => {
               if (cell.kind === 'blank') {
                 return <span key={cell.key} aria-hidden="true" />;
               }
               const day = cell.day;
+              const goalMins = dailyGoalMinutes || 15;
+              const pct = day.goalMet
+                ? 1
+                : Math.min(1, Math.max(0, day.minutes / goalMins));
+              const circumference = 2 * Math.PI * 14;
+              const dashOffset = circumference * (1 - pct);
+              const dayNum = parseInt(day.date.slice(-2), 10);
+
               return (
                 <div
                   key={cell.key}
                   title={`${day.date}: ${day.minutes}m · +${day.xpEarned} XP`}
-                  className={`p-1.5 sm:p-2 rounded-xl text-xs font-mono font-bold flex flex-col items-center justify-center gap-0.5 border ${
-                    day.isToday
-                      ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 ring-2 ring-teal-500/20'
-                      : day.goalMet
-                        ? 'border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'
-                        : day.isFuture
-                          ? 'border-stone-100 dark:border-white/5 bg-transparent text-stone-300 dark:text-stone-600'
-                          : 'border-stone-100 dark:border-white/5 bg-stone-50 dark:bg-stone-800/40 text-stone-400 dark:text-stone-500'
-                  }`}
+                  className="flex flex-col items-center justify-center gap-0.5"
                 >
-                  <span>{parseInt(day.date.slice(-2), 10)}</span>
-                  {day.goalMet ? (
-                    <Flame className="w-3 h-3 text-orange-500 fill-orange-500" />
-                  ) : (
-                    <span className="w-1 h-1 rounded-full bg-stone-300 dark:bg-stone-600" />
-                  )}
+                  <div
+                    className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-all ${
+                      day.isToday
+                        ? 'bg-orange-50 dark:bg-orange-950/30 shadow-sm'
+                        : ''
+                    }`}
+                  >
+                    <svg className="h-9 w-9 -rotate-90" viewBox="0 0 36 36">
+                      {/* Background Ring Track */}
+                      <circle
+                        cx="18"
+                        cy="18"
+                        r="14"
+                        fill="none"
+                        strokeWidth="3.5"
+                        className={
+                          day.isFuture
+                            ? 'stroke-stone-200/60 dark:stroke-stone-800'
+                            : 'stroke-stone-200 dark:stroke-stone-700/80'
+                        }
+                      />
+                      {/* Progress / Completed Ring */}
+                      {(day.goalMet || pct > 0) && (
+                        <circle
+                          cx="18"
+                          cy="18"
+                          r="14"
+                          fill="none"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                          strokeDasharray={circumference}
+                          strokeDashoffset={dashOffset}
+                          className={
+                            day.goalMet
+                              ? 'stroke-orange-500 transition-all duration-500'
+                              : 'stroke-teal-500 transition-all duration-500'
+                          }
+                        />
+                      )}
+                    </svg>
+
+                    <span
+                      className={`absolute text-[11px] font-bold font-mono ${
+                        day.isToday
+                          ? 'text-orange-600 dark:text-orange-400 font-black'
+                          : day.goalMet
+                            ? 'text-stone-900 dark:text-white'
+                            : day.isFuture
+                              ? 'text-stone-400 dark:text-stone-600'
+                              : 'text-stone-600 dark:text-stone-300'
+                      }`}
+                    >
+                      {dayNum}
+                    </span>
+                  </div>
                 </div>
               );
             })}
@@ -386,14 +439,23 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
 
       {/* Selected Day Activity Details Drawer: Responsive Mobile Presentation */}
       {selectedDay && (
-        <div className="p-3 sm:p-3.5 bg-stone-50 dark:bg-stone-900/60 rounded-2xl border border-stone-200/80 dark:border-white/15 space-y-2.5 animate-in fade-in duration-200">
-          <div className="flex flex-col min-[380px]:flex-row items-start min-[380px]:items-center justify-between gap-1.5 text-xs">
+        <div className="p-3.5 sm:p-4 bg-stone-50/80 dark:bg-stone-900/50 rounded-2xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <Calendar className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
-              <span className="font-bold text-stone-900 dark:text-white font-display truncate">
-                {selectedDay.dayBisaya} ({selectedDay.dayOfWeek[0]}), {selectedDay.date}
-                {selectedDay.isToday && ' · Karon'}
-              </span>
+              <span className="font-bold text-xs sm:text-[13px] text-stone-900 dark:text-white font-display leading-snug">
+                    {({
+                      Sun: 'Dominggo',
+                      Mon: 'Lunes',
+                      Tue: 'Martes',
+                      Wed: 'Miyerkules',
+                      Thu: 'Huwebes',
+                      Fri: 'Biyernes',
+                      Sat: 'Sabado',
+                    }[selectedDay.dayOfWeek.slice(0, 3)] || selectedDay.dayBisaya)}{' '}
+                    ({selectedDay.dayOfWeek.slice(0, 3)}), {selectedDay.date}
+                    {selectedDay.isToday && ' · Karon (Today)'}
+                  </span>
             </div>
 
             {selectedDay.goalMet || (selectedDay.isToday && isTodayGoalMet) ? (
@@ -414,7 +476,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
 
           {/* Metrics Breakdown for Selected Day */}
           <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center text-xs">
-            <div className="p-2 sm:p-2.5 bg-white dark:bg-elevated rounded-xl border border-stone-200/70 dark:border-white/15 shadow-2xs">
+            <div className="p-2.5 sm:p-3 bg-white dark:bg-elevated rounded-xl shadow-sm">
               <div className="text-stone-500 dark:text-stone-400 text-[9.5px] sm:text-[10px] font-medium flex items-center justify-center gap-1">
                 <Clock className="w-3 h-3 text-teal-600 dark:text-teal-400 shrink-0" />
                 <span className="truncate">Time</span>
@@ -425,7 +487,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
               </div>
             </div>
 
-            <div className="p-2 sm:p-2.5 bg-white dark:bg-elevated rounded-xl border border-stone-200/70 dark:border-white/15 shadow-2xs">
+            <div className="p-2.5 sm:p-3 bg-white dark:bg-elevated rounded-xl shadow-sm">
               <div className="text-stone-500 dark:text-stone-400 text-[9.5px] sm:text-[10px] font-medium flex items-center justify-center gap-1">
                 <Zap className="w-3 h-3 text-amber-500 shrink-0" />
                 <span className="truncate">XP</span>
@@ -435,7 +497,7 @@ export const StreakCalendar: React.FC<StreakCalendarProps> = ({
               </div>
             </div>
 
-            <div className="p-2 sm:p-2.5 bg-white dark:bg-elevated rounded-xl border border-stone-200/70 dark:border-white/15 shadow-2xs">
+            <div className="p-2.5 sm:p-3 bg-white dark:bg-elevated rounded-xl shadow-sm">
               <div className="text-stone-500 dark:text-stone-400 text-[9.5px] sm:text-[10px] font-medium flex items-center justify-center gap-1">
                 <Award className="w-3 h-3 text-indigo-500 shrink-0" />
                 <span className="truncate">Lessons</span>

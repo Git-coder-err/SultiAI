@@ -309,8 +309,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           {/* Leaderboard — top learners ranked by total XP */}
-          <div className="rounded-2xl border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 p-4 shadow-md space-y-3">
-            <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
+          <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-amber-500" />
                 <h3 className="font-display font-black text-xs text-stone-900 dark:text-white">
@@ -333,64 +333,65 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 No learners on the board yet — be the first to earn XP!
               </p>
             ) : (
-              <ol className="max-h-64 space-y-1.5 overflow-y-auto pr-0.5">
-                {leaderboard.map((entry) => {
-                  const isMe =
-                    entry.isCurrentUser ||
-                    entry.id === profile.id ||
-                    entry.name?.trim().toLowerCase() === profile.name.trim().toLowerCase();
-                  const rankTone =
-                    entry.rank === 1
-                      ? 'text-amber-500'
-                      : entry.rank === 2
-                        ? 'text-stone-400'
-                        : entry.rank === 3
-                          ? 'text-amber-700 dark:text-amber-400'
-                          : 'text-stone-400 dark:text-stone-500';
-                  const levelLabel = entry.level
-                    ? entry.level.charAt(0).toUpperCase() + entry.level.slice(1)
-                    : 'Beginner';
-                  return (
-                    <li
-                      key={entry.id}
-                      className={`flex items-center gap-2.5 rounded-xl border px-2.5 py-2 ${
-                        isMe
-                          ? 'border-teal-500/60 bg-teal-500/10 dark:bg-teal-500/15'
-                          : 'border-teal-200/60 bg-white/60 dark:border-teal-500/15 dark:bg-elevated/60'
-                      }`}
-                    >
-                      <span
-                        className={`w-6 shrink-0 text-center font-mono text-xs font-black ${rankTone}`}
+              <ol className="max-h-72 space-y-2 overflow-y-auto pr-0.5">
+                  {leaderboard.map((entry) => {
+                    const isMe =
+                      entry.isCurrentUser ||
+                      entry.id === profile.id ||
+                      entry.name?.trim().toLowerCase() ===
+                        profile.name.trim().toLowerCase();
+                    const rankBadgeClass =
+                      entry.rank === 1
+                        ? 'bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm'
+                        : entry.rank === 2
+                          ? 'bg-gradient-to-br from-stone-300 to-stone-400 text-white shadow-sm'
+                          : entry.rank === 3
+                            ? 'bg-gradient-to-br from-amber-600 to-orange-700 text-white shadow-sm'
+                            : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400';
+                    const levelLabel = entry.level
+                      ? entry.level.charAt(0).toUpperCase() + entry.level.slice(1)
+                      : 'Beginner';
+                    return (
+                      <li
+                        key={entry.id}
+                        className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-all ${
+                          isMe
+                            ? 'bg-teal-500/10 border-l-4 border-teal-500 shadow-sm dark:bg-teal-500/15'
+                            : 'bg-white/80 shadow-sm hover:bg-white dark:bg-elevated/80'
+                        }`}
                       >
-                        {entry.rank}
-                      </span>
-                      <UserAvatar
-                        src={entry.avatar}
-                        name={entry.name}
-                        alt={`${entry.name}'s avatar`}
-                        className="h-7 w-7 shrink-0 rounded-full border border-teal-200/70 dark:border-teal-500/20"
-                        fallbackClassName="text-[10px]"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="flex items-center gap-1.5 truncate text-[11px] font-bold text-stone-900 dark:text-white">
-                          <span className="truncate">{entry.name}</span>
-                          {isMe && (
-                            <span className="shrink-0 rounded-full bg-teal-500 px-1.5 py-px text-[8px] font-black uppercase tracking-wide text-on-brand">
-                              You
-                            </span>
-                          )}
-                        </p>
-                        <p className="text-[9.5px] font-mono font-bold uppercase tracking-wider text-stone-400">
-                          {levelLabel}
-                        </p>
-                      </div>
-                      <span className="shrink-0 text-[11px] font-black tabular-nums text-teal-600 dark:text-teal-400">
-                        {entry.xp.toLocaleString()} XP
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-black ${rankBadgeClass}`}
+                        >
+                          {entry.rank}
+                        </span>
+                        <UserAvatar
+                          src={entry.avatar}
+                          name={entry.name}
+                          alt={`${entry.name}'s avatar`}
+                          className="h-9 w-9 shrink-0 rounded-full ring-2 ring-white shadow-sm dark:ring-stone-800"
+                          fallbackClassName="text-xs font-bold"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="flex items-center gap-1.5 truncate text-xs font-bold text-stone-900 dark:text-white">
+                            <span className="truncate">{entry.name}</span>
+                            {isMe && (
+                              <span className="shrink-0 rounded-full bg-teal-500 px-1.5 py-px text-[9px] font-black uppercase tracking-wide text-white">
+                                You
+                              </span>
+                            )}
+                          </p>
+                          <p className="text-[10px] font-medium text-stone-500 dark:text-stone-400">
+                            {levelLabel}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-teal-500/10 px-2.5 py-1 text-[11px] font-black tabular-nums text-teal-600 dark:bg-teal-500/20 dark:text-teal-300">
+                          {entry.xp.toLocaleString()} XP
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
             )}
           </div>
         </div>
@@ -402,8 +403,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {activeTab === 'account' && (
         <div className="space-y-3.5 animate-in fade-in duration-150">
           {/* Account Details Card */}
-          <div className="rounded-2xl p-4 border-2 border-ink/40 dark:border-white/40 bg-gradient-to-br from-teal-100/90 via-white to-cyan-100/70 dark:from-teal-950/50 dark:via-elevated dark:to-cyan-950/40 shadow-md space-y-3">
-            <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
+          <div className="rounded-2xl border border-teal-200/70 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/60 p-4 shadow-sm space-y-3 dark:border-teal-800/50 dark:from-teal-950/40 dark:via-elevated dark:to-cyan-950/30">
+            <div className="flex items-center justify-between">
               <h3 className="font-display font-black text-xs text-stone-900 dark:text-white flex items-center gap-2">
                 <User className="w-4 h-4 text-teal-500" />
                 Personal Information
