@@ -221,7 +221,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           />
 
           <div className="sulti-container relative z-10 pb-4 pt-3.5">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
               <div className="min-w-0 flex-1">
                 <h1 className="break-words text-[24px] font-extrabold leading-[1.15] tracking-tight text-ink min-[360px]:text-[26px]">
                   {displayGreeting.text}
@@ -232,7 +232,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               </div>
 
               {/* Speaker button — pronounces the greeting out loud */}
-              <div className="flex items-center gap-1.5 shrink-0 mt-1">
+              <div className="flex items-center gap-1.5 shrink-0 sm:mt-1">
            <select
              value={activeVoiceId}
              onChange={handleVoiceChange}

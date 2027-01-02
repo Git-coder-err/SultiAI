@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, Volume2 } from 'lucide-react';
 import { UserProfile, Lesson, DayActivity } from '../types';
 import { speakBisaya } from '../utils/audio';
@@ -48,6 +48,28 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onGoToProfile,
 }) => {
   const [isPlayingExpression, setIsPlayingExpression] = useState(false);
+  const [isWearableDimmed, setIsWearableDimmed] = useState(false);
+const wearableTimerRef = useRef<number | null>(null);
+
+useEffect(() => {
+  const handleScroll = () => {
+    setIsWearableDimmed(true);
+    if (wearableTimerRef.current) {
+      window.clearTimeout(wearableTimerRef.current);
+    }
+    wearableTimerRef.current = window.setTimeout(() => {
+      setIsWearableDimmed(false);
+    }, 3000);
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+    if (wearableTimerRef.current) {
+      window.clearTimeout(wearableTimerRef.current);
+    }
+  };
+}, []);
 
     const handlePlayExpression = async () => {
     setIsPlayingExpression(true);
@@ -79,7 +101,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           }}
           title="Wearable Control Center"
           aria-label="Open Wearable Control Center"
-          className="fixed bottom-[calc(var(--nav-height)+env(safe-area-inset-bottom)+16px)] right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg transition-all hover:bg-teal-700 active:scale-95 dark:bg-teal-500"
+          className={`fixed bottom-[calc(var(--nav-height)+env(safe-area-inset-bottom)+16px)] right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg transition-all hover:bg-teal-700 active:scale-95 dark:bg-teal-500 transition-opacity duration-300 ${isWearableDimmed ? 'opacity-25' : 'opacity-100'}`}
         >
           <Watch className="h-5 w-5" />
         </button>
